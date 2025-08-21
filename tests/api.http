@@ -1,0 +1,57 @@
+@host = http://localhost:3001
+
+### Health Check
+GET {{host}}/health
+Accept: application/json
+
+###
+
+### Get Folder Tree (Left Panel)
+GET {{host}}/api/v1/folders
+Accept: application/json
+
+###
+
+### Get Children of a Folder (folders + files)
+GET {{host}}/api/v1/folders/1/children
+Accept: application/json
+
+###
+
+### Create Folder
+POST {{host}}/api/v1/folders
+Content-Type: application/json
+
+{
+    "name": "Test Folder",
+    "parentId": 6
+}
+
+###
+
+### Delete Folder
+DELETE {{host}}/api/v1/folders/7
+Accept: application/json
+
+###
+
+### List Files by Folder
+GET {{host}}/api/v1/folders/1/files
+Accept: application/json
+
+###
+
+### Create File
+POST {{host}}/api/v1/files
+Content-Type: application/json
+
+{
+    "name": "file1.txt",
+    "folderId": 1
+}
+
+###
+
+### Delete File
+DELETE {{host}}/api/v1/files/4
+Accept: application/json

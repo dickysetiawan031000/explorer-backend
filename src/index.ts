@@ -1,7 +1,5 @@
-import { Elysia } from "elysia";
+import { app } from "./app";
 
-const app = new Elysia().get("/", () => "Hello Elysia").listen(3000);
-
-console.log(
-  `🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`
-);
+const PORT = Number(process.env.PORT ?? 3001);
+app.listen(PORT);
+console.log(`➡️ API running at http://localhost:${PORT}`);
